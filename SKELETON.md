@@ -37,6 +37,14 @@ and an actual simulator"
   The repo-root `data/` mirror is deleted and the parity test retired
   with it. `data/*.json` anywhere in these docs or in the `.gd` files
   now means the one dir, `res://data/` = `engine/data/`.
+  **One exception, and it is not a copy:** `engine/smoketest/data/`
+  holds the Engine Core port-proof fixtures — 1 weapon, 1 enemy, a
+  3-star wanted table, upgrade prices that match nothing in the game,
+  and a `_source` line in each file saying so. They are *supposed* to
+  disagree with `engine/data/`: the proof is that `core/` stands up a
+  game from data it has never seen. Never sync them. (Missed in the
+  2026-11-09 survey — the grep filter that excluded `engine/data`
+  matches swallowed `res://smoketest/data` too; corrected 2026-11-26.)
 - **Asset pipeline [earlier proposal, not yet re-confirmed for this build]:**
   Vee, 2026-10-25: assets start as emojis, are "meticulously scaffolded"
   and filled with generated images, then saved. Continuity at asset

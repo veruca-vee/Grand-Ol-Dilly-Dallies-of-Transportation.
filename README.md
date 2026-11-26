@@ -19,6 +19,11 @@ not modern AAA.
   There used to be a second copy at the repo root; it drifted
   silently for five days because nothing read it, and Vee retired it
   2026-11-09 (`design/DATA_PARITY_SPEC.md` has the whole story).
+  `engine/smoketest/data/` is **not** another copy and must never be
+  synced to match: those are the Engine Core port-proof fixtures,
+  deliberately not G.O.D.O.T's numbers (1 weapon, prices that match
+  nothing). The proof is that core reads *arbitrary* data — make them
+  agree and the test stops proving anything.
 - `.github/workflows/checks.yml` — the engine-free check (telemetry
   parser selftest) on every push. Pure Python, seconds; the Godot
   autotest is deliberately NOT in CI until the suite is confirmed
